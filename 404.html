@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>الصفحة غير موجودة — Token Labs</title>
+  <script>
+    (function () {
+      try {
+        var rawPath = decodeURIComponent(window.location.pathname || "/");
+        var cleaned = rawPath.replace(/[،.,؛:!؟\s)]+$/g, "");
+        if (cleaned && cleaned !== rawPath) {
+          window.location.replace(cleaned + window.location.search + window.location.hash);
+        }
+      } catch (_) {}
+    })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="stylesheet" href="/assets/styles.css" />
   <script src="/assets/site-config.js"></script>
