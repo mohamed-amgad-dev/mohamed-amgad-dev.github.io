@@ -8,7 +8,8 @@ window.SITE_CONFIG = {
   brandTagline: "مختبر ومنصة المشاريع الرقمية المصرية",
   youtubeChannelName: "Token",
   youtubeUrl: "https://www.youtube.com/",
-  facebookUrl: "#",
+  telegramUrl: "https://t.me/Onlineprofit20",
+  facebookUrl: "https://www.facebook.com/share/1FPDRa6N11/",
   contactEmail: "mohamed.amgad.dev@gmail.com",
   quotaguard: {
     name: "QuotaGuard",
@@ -47,6 +48,12 @@ window.SITE_CONFIG = {
     });
     document.querySelectorAll("[data-promo-text]").forEach((el) => {
       el.textContent = cfg.quotaguard.promoText;
+    });
+    document.querySelectorAll("[data-telegram-url]").forEach((el) => {
+      if (cfg.telegramUrl) el.setAttribute("href", cfg.telegramUrl);
+    });
+    document.querySelectorAll("[data-facebook-url]").forEach((el) => {
+      if (cfg.facebookUrl) el.setAttribute("href", cfg.facebookUrl);
     });
 
     // Theme Toggle
