@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل التثبيت وتفعيل الصلاحيات — QuotaGuard</title>
+  <meta name="description" content="شرح خطوات تثبيت تطبيق QuotaGuard، وفك الإعدادات المقيّدة على أندرويد 13–16، وتفعيل التشغيل التلقائي على هواتف Infinix وXiaomi وOppo وSamsung." />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script src="/assets/site-config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/quotaguard" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+        </span>
+        <span>
+          QuotaGuard
+          <span class="brand-sub">دليل التثبيت والتشغيل</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="تبديل المظهر">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <a data-qg-apk href="https://github.com/mohamed-amgad-dev/QuotaGuard-Releases/releases/latest/download/QuotaGuard.apk" class="btn btn-primary btn-sm">تحميل APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-primary">دليل مصوّر بالخطوات</span>
+        <h1 class="section-title">تثبيت وتفعيل QuotaGuard في أقل من دقيقتين</h1>
+        <p class="section-subtitle">اتبع هذه الخطوات مرة واحدة فقط على أجهزة أفراد الأسرة لضمان دقة العدّاد واستقبال أوامر الأدمن في نفس اللحظة.</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card">
+          <span class="step-num tnum">1</span>
+          <h2 class="card-title">تثبيت ملف <span class="mono">QuotaGuard.apk</span></h2>
+          <p class="card-body">
+            اضغط زر التحميل المباشر لنسخة <span class="tnum" data-qg-version>v1.8.1</span>، وعند فتح الملف اسمح لمتصفحك بـ <strong>«تثبيت التطبيقات من هذا المصدر»</strong>. إذا ظهرت رسالة فحص Google Play Protect اختر «التثبيت على أي حال» (التطبيق موقّع رقمياً بشهادة المطور الرسمية).
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="step-num tnum">2</span>
+          <h2 class="card-title">فك «الإعدادات المقيّدة» (لأندرويد 13 حتى 16 فقط)</h2>
+          <p class="card-body">
+            على أندرويد الحديث، إذا ظهر خيار صلاحية الاستهلاك باهتاً أو مقفولاً:
+            افتح <strong>إعدادات الهاتف ← التطبيقات ← QuotaGuard</strong>، ثم اضغط القائمة <strong>(<span class="mono">⋮</span>) أعلى الشاشة ← «السماح بالإعدادات المقيّدة / Allow restricted settings»</strong> وأكّد ببصمة الإصبع، ثم ارجع للتطبيق وفعّل الصلاحية.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="step-num tnum">3</span>
+          <h2 class="card-title">منح الصلاحيات الثلاث داخل التطبيق</h2>
+          <p class="card-body">
+            سيوجهك التطبيق تلقائياً لتفعيل:
+            <strong>1) قراءة استهلاك البيانات</strong> (لقراءة عداد الواي فاي)،
+            <strong>2) جدار الحماية المحلي VPN</strong> (لتطبيق تهدئة السرعة أو قفل الترفيه عند انتهاء الكوتة)،
+            <strong>3) استثناء توفير البطارية</strong>.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="step-num tnum">4</span>
+          <h2 class="card-title">تفعيل التشغيل التلقائي (<span class="mono">Auto-start</span>)</h2>
+          <p class="card-body">
+            على بعض الهواتف (مثل Infinix وXiaomi وOppo)، يمنع النظام أي تطبيق من العمل عند إغلاقه من الشاشة الأخيرة ما لم تفعّل خيار <strong>التشغيل التلقائي</strong> مرة واحدة بحسب نوع هاتفك في الجدول بالأسفل.
+          </p>
+        </div>
+      </div>
+
+      <!-- OEM Table -->
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>ماركة الهاتف</th>
+              <th>الخطوة المطلوبة لمرة واحدة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Infinix / Tecno / itel</strong></td>
+              <td>افتح تطبيق <strong>Phone Master</strong> ← إدارة التشغيل التلقائي (Auto-start management) ← فعّل <strong>QuotaGuard</strong>، واسحب التطبيق لأسفل في شاشة التطبيقات الأخيرة لقفل علامة القفل.</td>
+            </tr>
+            <tr>
+              <td><strong>Xiaomi / Redmi / POCO</strong></td>
+              <td>معلومات التطبيق ← فعّل <strong>التشغيل التلقائي (Autostart)</strong> ← موفر البطارية: اختر <strong>لا توجد قيود (No restrictions)</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Oppo / Realme / OnePlus</strong></td>
+              <td>معلومات التطبيق ← استخدام البطارية ← فعّل <strong>السماح بالنشاط في الخلفية</strong> و<strong>السماح بالتشغيل التلقائي</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Samsung</strong></td>
+              <td>معلومات التطبيق ← البطارية ← اختر <strong>غير مقيّد (Unrestricted)</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a data-qg-apk href="https://github.com/mohamed-amgad-dev/QuotaGuard-Releases/releases/latest/download/QuotaGuard.apk" class="btn btn-primary">تحميل QuotaGuard الآن</a>
+        <a href="/quotaguard" class="btn btn-outline">العودة لصفحة التطبيق</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>QuotaGuard</strong> — تطوير <a href="/" data-brand-en>Token Labs</a></div>
+      <div class="footer-links">
+        <a href="/quotaguard">صفحة التطبيق</a>
+        <a href="/quotaguard/privacy">سياسة الخصوصية</a>
+        <a href="/quotaguard/delete-account">حذف الحساب</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

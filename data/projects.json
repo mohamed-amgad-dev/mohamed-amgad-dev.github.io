@@ -1,0 +1,18 @@
+{
+  "platform": "Token Labs",
+  "projects": [
+    {
+      "id": "quotaguard",
+      "name": "QuotaGuard",
+      "tagline": "حارس وتقسيم باقة الواي فاي المنزلي بدون تغيير الراوتر",
+      "category": "الشبكات والأدوات",
+      "status": "live",
+      "version": "1.8.1",
+      "platform": "Android 7.0 – 16",
+      "author": "Token Labs",
+      "verified": true,
+      "pageUrl": "/quotaguard",
+      "downloadUrl": "https://github.com/mohamed-amgad-dev/QuotaGuard-Releases/releases/latest/download/QuotaGuard.apk"
+    }
+  ]
+}

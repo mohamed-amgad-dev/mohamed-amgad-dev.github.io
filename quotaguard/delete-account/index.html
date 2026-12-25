@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>طلب حذف الحساب والبيانات — QuotaGuard</title>
+  <meta name="description" content="نموذج وإجراءات طلب الحذف النهائي لحساب QuotaGuard والبيانات المرتبطة به." />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script src="/assets/site-config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/quotaguard" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </span>
+        <span>
+          QuotaGuard
+          <span class="brand-sub">إدارة وحذف البيانات</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="تبديل المظهر">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <a href="/quotaguard" class="btn btn-outline btn-sm">صفحة التطبيق</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="card prose-card" style="margin-bottom:24px;">
+        <span class="badge badge-danger">حذف الحساب والبيانات</span>
+        <h1 style="margin-top:12px;">طلب حذف حساب QuotaGuard والبيانات المرتبطة</h1>
+        <p>
+          وفقاً لسياسة الخصوصية ومعايير حماية بيانات المستخدمين، يمكنك في أي وقت طلب حذف حسابك في <strong>QuotaGuard</strong> أو حذف سجلات المجموعات والاستهلاك المرتبطة ببريدك الإلكتروني دون الحاجة لإعادة تثبيت التطبيق.
+        </p>
+
+        <h2>ما الذي يتم حذفه عند تنفيذ الطلب؟</h2>
+        <ul>
+          <li>حساب المصادقة المسجل ببريدك الإلكتروني في Firebase Authentication.</li>
+          <li>بيانات ملفك التعريفي ورموز الإشعارات تحت عقدة المستخدمين (<span class="mono">Users</span> و <span class="mono">User_Groups</span>).</li>
+          <li>عضويتك وسجلات استهلاكك داخل الغرف المرتبطة بالحساب، بالإضافة لأي غرف قمت بإنشائها كمسؤول (أدمن).</li>
+        </ul>
+        <p>يتم تنفيذ طلبات الحذف النهائي خلال <strong>48 ساعة عمل</strong> من استلام الطلب من نفس البريد الإلكتروني المسجل بالحساب، ولا يتم الاحتفاظ بأي نسخ احتياطية قابلة للاسترجاع بعد إتمام الحذف.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" style="font-size:20px;margin-bottom:16px;">إرسال طلب حذف رسمي</h2>
+        <form id="deleteAccountForm" class="form-grid">
+          <div class="form-field">
+            <label class="form-label" for="accountEmail">البريد الإلكتروني المسجل في التطبيق</label>
+            <input class="form-input" id="accountEmail" name="accountEmail" type="email" required placeholder="name@example.com" dir="ltr" />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="deleteScope">نوع الحذف المطلوب</label>
+            <select class="form-select" id="deleteScope" name="deleteScope">
+              <option value="full">حذف الحساب وكافة البيانات نهائياً</option>
+              <option value="data_only">حذف سجلات الغرف والاستهلاك فقط مع الإبقاء على الحساب</option>
+            </select>
+          </div>
+
+          <div class="form-field full">
+            <label class="form-label" for="notes">ملاحظات إضافية (اختياري)</label>
+            <textarea class="form-textarea" id="notes" name="notes" placeholder="أي تفاصيل إضافية تود توضيحها..."></textarea>
+          </div>
+
+          <div class="form-field full">
+            <button type="submit" class="btn btn-primary" style="background-color:var(--qg-status-danger-fill);align-self:flex-start;">تجهيز وإرسال طلب الحذف</button>
+            <p id="deleteAccountStatus" class="card-body" style="color:var(--qg-status-healthy);margin-top:8px;" hidden></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>QuotaGuard</strong> — تطوير <a href="/" data-brand-en>Token Labs</a></div>
+      <div class="footer-links">
+        <a href="/quotaguard">صفحة التطبيق</a>
+        <a href="/quotaguard/privacy">سياسة الخصوصية</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

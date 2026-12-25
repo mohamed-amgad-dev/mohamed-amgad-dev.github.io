@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سياسة الخصوصية — QuotaGuard | Token Labs</title>
+  <meta name="description" content="سياسة الخصوصية الرسمية لتطبيق QuotaGuard وتوضيح كامل لكيفية استخدام الصلاحيات وحماية بيانات المستخدمين." />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script src="/assets/site-config.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/quotaguard" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </span>
+        <span>
+          QuotaGuard
+          <span class="brand-sub">سياسة الخصوصية</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="تبديل المظهر">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <a href="/quotaguard" class="btn btn-outline btn-sm">صفحة التطبيق</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <article class="card prose-card">
+        <span class="badge badge-primary">آخر تحديث: ديسمبر <span class="tnum">2026</span></span>
+        <h1 style="margin-top:12px;">سياسة الخصوصية لتطبيق QuotaGuard</h1>
+        <p>
+          نلتزم في <strong data-brand-en>Token Labs</strong> بحماية خصوصية مستخدمي تطبيق <strong>QuotaGuard</strong> بشفافية هندسية كاملة. توضح هذه الوثيقة بدقة ما هي البيانات التي يتعامل معها التطبيق، وكيفية عمل الصلاحيات محلياً داخل جهازك.
+        </p>
+
+        <h2>1. البيانات التي نجمعها ونخزنها</h2>
+        <ul>
+          <li><strong>بيانات الحساب:</strong> البريد الإلكتروني والاسم المستعار ومعرّف الحساب (<span class="mono">UID</span>) عبر خدمة Firebase Authentication لتسجيل الدخول وربطك بمجموعة العائلة أو السكن.</li>
+          <li><strong>بيانات استهلاك الباقة:</strong> إجمالي عدد الجيجابايت المستهلكة على شبكة الواي فاي المنزلية وحالة الاتصال الحالية (طبيعي، مهدّأ، مقيد) لمزامنتها مع مسؤول المجموعة (الأدمن).</li>
+          <li><strong>بصمة راوتر المنزل التقنية:</strong> بصمة مشفرة للشبكة المحلية وشهادة بوابة الراوتر (<span class="mono">SHA-256</span>) للتمييز بين واي فاي المنزل والشبكات الخارجية دون تخزين كلمات مرور الراوتر على السحابة.</li>
+        </ul>
+
+        <h2>2. البيانات التي لا نجمعها مطلقاً</h2>
+        <ul>
+          <li><strong>لا نسجل سجل التصفح (Browsing History):</strong> لا نطّلع على عناوين المواقع (<span class="mono">URLs</span>)، أو محتوى الرسائل، أو الملفات التي تقوم بتحميلها.</li>
+          <li><strong>لا نجمع موقعك الجغرافي (<span class="mono">GPS</span>):</strong> التطبيق لا يطلب صلاحية الموقع الجغرافي الدقيق لتتبع تحركاتك.</li>
+          <li><strong>لا نمرر بياناتك عبر خوادم VPN خارجية:</strong> لا توجد أي خوادم بروكسي وسيطة تجمع أو تفحص حركة مرور الإنترنت الخاصة بك.</li>
+        </ul>
+
+        <h2>3. شرح الصلاحيات التقنية في نظام أندرويد</h2>
+        <ul>
+          <li><strong>خدمة <span class="mono">VpnService</span> المحلية:</strong> يستخدم QuotaGuard واجهة <span class="mono">Android VpnService</span> <strong>محلياً بالكامل داخل الجهاز (On-Device Only)</strong> لغرض وحيد وهو تطبيق سياسة الحصة التي يحددها مسؤول غرفتك (تهدئة السرعة، أو إيقاف تطبيقات الترفيه المحددة، أو إيقاف الإنترنت عند نفاد حصتك على واي فاي المنزل فقط). تتوقف الخدمة تلقائياً فور مغادرتك لشبكة المنزل.</li>
+          <li><strong>صلاحية إحصاءات الاستخدام (<span class="mono">PACKAGE_USAGE_STATS</span>):</strong> تُستخدم لقراءة عدّاد بايتات الواي فاي من نظام أندرويد بدقة دون استنزاف البطارية.</li>
+          <li><strong>الكاميرا (<span class="mono">CAMERA</span>):</strong> تُستخدم حصرياً وقت مسح رمز الـ <span class="mono">QR</span> للانضمام للغرفة أو بوابة الواي فاي، ولا تعمل في الخلفية ولا تلتقط أو ترفع أي صور.</li>
+        </ul>
+
+        <h2>4. مشاركة البيانات وأمن المعلومات</h2>
+        <p>
+          تُخزن بيانات المزامنة بشكل مشفر عبر بنية Google Firebase الخاضعة لقواعد وصول صارمة تمنع أي مستخدم غير مصرح له من الاطلاع على بياناتك، ولا يتم بيع أو مشاركة بياناتك مع أي جهات إعلانية أو أطراف ثالثة.
+        </p>
+
+        <h2>5. حذف الحساب والبيانات</h2>
+        <p>
+          يحق لك في أي وقت طلب الحذف النهائي لحسابك وجميع سجلات المجموعات المرتبطة به عبر زيارة <a href="/quotaguard/delete-account">صفحة طلب حذف الحساب والبيانات</a>.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>QuotaGuard</strong> — تطوير <a href="/" data-brand-en>Token Labs</a></div>
+      <div class="footer-links">
+        <a href="/quotaguard">صفحة التطبيق</a>
+        <a href="/quotaguard/install">دليل التثبيت</a>
+        <a href="/quotaguard/delete-account">حذف الحساب</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
