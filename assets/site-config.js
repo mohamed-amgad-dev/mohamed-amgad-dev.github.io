@@ -31,7 +31,7 @@ window.SITE_CONFIG = {
     apkUrl: "https://github.com/mohamed-amgad-dev/DulaScore-Releases/releases/latest/download/DulaScore.apk",
     releasePageUrl: "https://github.com/mohamed-amgad-dev/DulaScore-Releases/releases/tag/v1.0.0",
     webUrl: "https://dula-football.vercel.app",
-    facebookUrl: "https://facebook.com/share/1cQhV4zbrY",
+    facebookUrl: "https://facebook.com/share/1CtosffGVG",
     sha256: "5741a0d4d9387d83981825b57951c3a5439f7e14e0618bb3e81dd4bbe964fe28"
   }
 };
