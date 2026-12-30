@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dula Score — كل الكورة وفانتازي البريميرليج في موبايلك | Token Labs</title>
+  <meta name="description" content="حمّل تطبيق Dula Score للأندرويد مجاناً — أدوات فانتازي البريميرليج المتكاملة (بناء تشكيلة بـ 100 مليون، ترشيحات الجولة، كشاف اللعيبة) مع متابعة نتائج وترتيب وتشكيلات الدوري المصري والإنجليزي والإسباني لحظة بلحظة." />
+  <meta property="og:title" content="Dula Score — كل الكورة وفانتازي البريميرليج في موبايلك" />
+  <meta property="og:description" content="ابني تشكيلتك في الفانتازي بـ 100 مليون، وتابع نتائج ومباريات وتشكيلات وترتيب الدوريات أول بأول — تطبيق أندرويد خفيف (1.25 MB) من تطوير Adel عبر Token Labs." />
+  <meta property="og:image" content="https://mohamed-amgad-dev.github.io/assets/dula-score/poster-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="/assets/dula-score/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script src="/assets/site-config.js"></script>
+  <style>
+    .store-app-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .store-app-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      object-fit: cover;
+      box-shadow: 0 12px 30px rgba(18, 51, 224, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+    .store-title-main {
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.15;
+      margin: 0 0 6px;
+      font-weight: 700;
+    }
+    .store-dev-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    .store-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
+      margin: 18px 0 22px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+    [data-theme="light"] .store-stats-bar {
+      background: rgba(15, 23, 42, 0.03);
+      border-color: rgba(15, 23, 42, 0.09);
+    }
+    .store-stat-val {
+      font-size: 18px;
+      font-weight: 700;
+      display: block;
+    }
+    .store-stat-lbl {
+      font-size: 12px;
+      opacity: 0.72;
+    }
+    .gallery-strip {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 6px 2px 18px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .gallery-item {
+      flex: 0 0 auto;
+      width: min(290px, 78vw);
+      scroll-snap-align: start;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0b1224;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .hero-poster-card {
+      padding: 12px;
+      border-radius: 22px;
+      overflow: hidden;
+    }
+    .hero-poster-card img {
+      width: 100%;
+      border-radius: 16px;
+      display: block;
+    }
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 9, 20, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+      cursor: zoom-out;
+    }
+    .lightbox-overlay[hidden] {
+      display: none;
+    }
+    .lightbox-overlay img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="promo-strip">
+    <div class="promo-strip-inner">
+      <span class="badge badge-healthy">تطبيق موثّق</span>
+      <span>تطبيق <strong>Dula Score</strong> الرسمي — موقّع ومفحوص عبر منصة <strong>Token Labs</strong> ويعمل بملء الشاشة مع تحديثات فورية</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/dula-score" class="brand-link">
+        <img src="/assets/dula-score/icon.png" alt="Dula Score" width="36" height="36" style="border-radius:10px;object-fit:cover;" />
+        <span>
+          Dula Score
+          <span class="brand-sub">تطوير <strong>Adel</strong> • عبر <span data-brand-en>Token Labs</span></span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="تنقل صفحة Dula Score">
+        <a href="#screenshots" class="nav-link">صور التطبيق</a>
+        <a href="#features" class="nav-link">المميزات</a>
+        <a href="#install" class="nav-link">طريقة التثبيت</a>
+        <a href="/" class="nav-link">متجر <span data-brand-en>Token Labs</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="تبديل الوضع الليلي والنهاري" title="تبديل المظهر">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="https://github.com/mohamed-amgad-dev/DulaScore-Releases/releases/latest/download/DulaScore.apk" class="btn btn-primary btn-sm">تحميل APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Storefront Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="store-app-header">
+            <img src="/assets/dula-score/icon.png" alt="أيقونة Dula Score" class="store-app-icon" />
+            <div>
+              <h1 class="store-title-main">Dula Score</h1>
+              <div class="store-dev-row">
+                <span>تطوير: <strong>Adel</strong></span>
+                <span>•</span>
+                <span class="badge badge-primary">الرياضة والفانتازي</span>
+                <span class="badge badge-healthy">مجاني</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="hero-lead">
+            <strong>كل الكورة وفانتازي البريميرليج في موبايلك!</strong> ابنِ تشكيلتك في الفانتازي بميزانية 100 مليون مع ترشيحات الجولة وكشاف اللعيبة، وتابع نتائج وترتيب وتشكيلات الدوري المصري والإنجليزي والإسباني ودوري الأبطال لحظة بلحظة.
+          </p>
+
+          <div class="store-stats-bar">
+            <div>
+              <span class="store-stat-val tnum">1.25 MB</span>
+              <span class="store-stat-lbl">حجم خفيف جداً</span>
+            </div>
+            <div>
+              <span class="store-stat-val tnum">v1.0.0</span>
+              <span class="store-stat-lbl">أحدث إصدار</span>
+            </div>
+            <div>
+              <span class="store-stat-val tnum">Android 7–16</span>
+              <span class="store-stat-lbl">توافق كامل</span>
+            </div>
+            <div data-gh-downloads-wrap hidden>
+              <span class="store-stat-val tnum" data-gh-downloads="mohamed-amgad-dev/DulaScore-Releases">—</span>
+              <span class="store-stat-lbl">عدد التحميلات</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="https://github.com/mohamed-amgad-dev/DulaScore-Releases/releases/latest/download/DulaScore.apk" class="btn btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              تحميل للأندرويد (APK — <span class="tnum">1.25 MB</span>)
+            </a>
+            <a href="https://dula-football.vercel.app" target="_blank" rel="noopener" class="btn btn-outline">
+              فتح النسخة الويب (للآيفون والكمبيوتر)
+            </a>
+            <a href="https://facebook.com/share/1cQhV4zbrY" target="_blank" rel="noopener" class="btn btn-outline">
+              صفحة فيسبوك
+            </a>
+          </div>
+
+          <!-- Official SHA-256 Verification Box -->
+          <div class="inset-box verify-box" style="margin-top:20px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:13px;">بصمة الأمان الرسمية للملف (<span class="mono">SHA-256</span>):</strong>
+              <a href="https://github.com/mohamed-amgad-dev/DulaScore-Releases/releases/latest" target="_blank" rel="noopener" style="font-size:12px;">صفحة الإصدار على GitHub</a>
+            </div>
+            <div class="hash-row">
+              <code class="hash-code mono">5741a0d4d9387d83981825b57951c3a5439f7e14e0618bb3e81dd4bbe964fe28</code>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-sha data-copy-sha-value="5741a0d4d9387d83981825b57951c3a5439f7e14e0618bb3e81dd4bbe964fe28">نسخ البصمة</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Poster -->
+        <div class="card hero-poster-card">
+          <img src="/assets/dula-score/poster-hero.jpg" alt="بوستر تطبيق Dula Score — كل الكورة في موبايلك" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Play-Store-Style Screenshots Gallery -->
+    <section id="screenshots" class="section-tight">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-primary">معاينة التطبيق</span>
+          <h2 class="section-title">لقطات من داخل Dula Score</h2>
+          <p class="section-subtitle">اسحب لليمين واليسار لاستعراض الواجهة، واضغط على أي صورة لتكبيرها.</p>
+        </div>
+
+        <div class="gallery-strip">
+          <div class="gallery-item" data-zoom-src="/assets/dula-score/shot-fantasy.jpg">
+            <img src="/assets/dula-score/shot-fantasy.jpg" alt="ابني تشكيلتك في الفانتازي بـ 100 مليون" loading="lazy" />
+          </div>
+          <div class="gallery-item" data-zoom-src="/assets/dula-score/shot-lineup.jpg">
+            <img src="/assets/dula-score/shot-lineup.jpg" alt="تشكيلة الماتش في الملعب" loading="lazy" />
+          </div>
+          <div class="gallery-item" data-zoom-src="/assets/dula-score/shot-standings.jpg">
+            <img src="/assets/dula-score/shot-standings.jpg" alt="جدول الترتيب أول بأول وتصدير Excel" loading="lazy" />
+          </div>
+          <div class="gallery-item" data-zoom-src="/assets/dula-score/shot-alerts.jpg">
+            <img src="/assets/dula-score/shot-alerts.jpg" alt="تنبيهات بداية الماتش والأهداف" loading="lazy" />
+          </div>
+          <div class="gallery-item" data-zoom-src="/assets/dula-score/poster-hero.jpg">
+            <img src="/assets/dula-score/poster-hero.jpg" alt="Dula Score — الدوري المصري والإنجليزي والإسباني" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Grid (Fantasy Highlighted First!) -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-primary">أهم المميزات</span>
+          <h2 class="section-title">ليه تختار Dula Score؟</h2>
+          <p class="section-subtitle">تطبيق سريع جداً وخفيف على الموبايل (1.25 MB فقط) بيجمعلك أدوات الفانتازي ومتابعة الدوريات في مكان واحد.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="feature-icon">🏆</div>
+            <h3 class="card-title">أدوات فانتازي البريميرليج المتكاملة</h3>
+            <p class="card-body">ابنِ تشكيلتك بـ 15 لاعب وميزانية 100 مليون، وتابع ترشيحات الجولة، كشاف اللعيبة، وأدوات مساعدة تختار بيها الكابتن وأفضل الصفقات كل جولة.</p>
+          </div>
+
+          <div class="card">
+            <div class="feature-icon">⚽</div>
+            <h3 class="card-title">تشكيلة الماتش في الملعب والإحصائيات</h3>
+            <p class="card-body">شوف التشكيلة الرسمية للمباراة على رسم الملعب، مع أعمار اللعيبة، منتخب كل لاعب، الأحداث المباشرة، والمقارنات مع زر مشاركة سريع.</p>
+          </div>
+
+          <div class="card">
+            <div class="feature-icon">📊</div>
+            <h3 class="card-title">جدول الترتيب اللحظي والهدافين</h3>
+            <p class="card-body">متابعة فورية لترتيب الدوري المصري، الإنجليزي، الإسباني، ودوري الأبطال مع الفرق مع المتصدر، النقاط لكل ماتش، وإمكانية تنزيل جدول الترتيب كملف Excel.</p>
+          </div>
+
+          <div class="card">
+            <div class="feature-icon">🔔</div>
+            <h3 class="card-title">تنبيهات فورية وتحديثات تلقائية</h3>
+            <p class="card-body">تنبيهات لبداية الماتش والأهداف ونهاية المباراة (عند تفعيل الجرس)، والتطبيق بيتحدّث تلقائياً بأحدث المزايا والمباريات دون الحاجة لتنزيل APK جديد كل أسبوع.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick 3-Step Install Guide -->
+    <section id="install" class="section-tight">
+      <div class="container">
+        <div class="card">
+          <div class="section-header" style="margin-bottom:20px;">
+            <span class="badge badge-healthy">تثبيت في 30 ثانية</span>
+            <h2 class="section-title">طريقة التثبيت السريع على الأندرويد</h2>
+          </div>
+
+          <div class="grid-3">
+            <div class="inset-box">
+              <strong style="display:block;margin-bottom:6px;">1. حمّل ملف التطبيق</strong>
+              <p class="card-body" style="margin:0;">اضغط على زرار <strong>تحميل للأندرويد</strong> فوق — حجمه <span class="tnum">1.25 MB</span> فقط وينزل في ثانيتين.</p>
+            </div>
+            <div class="inset-box">
+              <strong style="display:block;margin-bottom:6px;">2. افتحه واضغط تثبيت</strong>
+              <p class="card-body" style="margin:0;">لو ظهر تنبيه «تثبيت التطبيقات غير المعروفة»، اسمح للمتصفح مرة واحدة واضغط <strong>تثبيت (Install)</strong>.</p>
+            </div>
+            <div class="inset-box">
+              <strong style="display:block;margin-bottom:6px;">3. افتح واستمتع</strong>
+              <p class="card-body" style="margin:0;">التطبيق هيفتح بملء الشاشة كتطبيق أصلي 100% ومش هيحتاج منك أي صلاحيات خاصة.</p>
+            </div>
+          </div>
+
+          <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="https://github.com/mohamed-amgad-dev/DulaScore-Releases/releases/latest/download/DulaScore.apk" class="btn btn-primary">تحميل Dula Score الآن</a>
+            <a href="https://facebook.com/share/1cQhV4zbrY" target="_blank" rel="noopener" class="btn btn-outline">تواصل مع المطور على فيسبوك</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Dula Score</strong> — تطوير <strong>Adel</strong> • مستضاف ومفحوص عبر <strong data-brand-en>Token Labs</strong>.
+      </div>
+      <div class="footer-links">
+        <a href="/">متجر Token Labs</a>
+        <a href="/quotaguard">QuotaGuard</a>
+        <a href="https://dula-football.vercel.app" target="_blank" rel="noopener">النسخة الويب</a>
+        <a href="https://facebook.com/share/1cQhV4zbrY" target="_blank" rel="noopener">فيسبوك Dula Score</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Simple Image Lightbox -->
+  <div id="imgLightbox" class="lightbox-overlay" hidden>
+    <img id="imgLightboxTarget" src="" alt="معاينة الصورة" />
+  </div>
+  <script>
+    (function () {
+      const box = document.getElementById("imgLightbox");
+      const target = document.getElementById("imgLightboxTarget");
+      if (!box || !target) return;
+      document.querySelectorAll("[data-zoom-src]").forEach((item) => {
+        item.addEventListener("click", () => {
+          target.src = item.getAttribute("data-zoom-src");
+          box.hidden = false;
+        });
+      });
+      box.addEventListener("click", () => {
+        box.hidden = true;
+        target.src = "";
+      });
+    })();
+  </script>
+</body>
+</html>

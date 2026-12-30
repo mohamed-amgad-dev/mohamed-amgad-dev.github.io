@@ -7,12 +7,27 @@
       "tagline": "حارس وتقسيم باقة الواي فاي المنزلي بدون تغيير الراوتر",
       "category": "الشبكات والأدوات",
       "status": "live",
-      "version": "1.8.2",
+      "version": "1.8.4",
       "platform": "Android 7.0 – 16",
       "author": "Token Labs",
       "verified": true,
       "pageUrl": "/quotaguard",
       "downloadUrl": "https://github.com/mohamed-amgad-dev/QuotaGuard-Releases/releases/latest/download/QuotaGuard.apk"
+    },
+    {
+      "id": "dula-score",
+      "name": "Dula Score",
+      "tagline": "أدوات فانتازي البريميرليج ومتابعة نتائج وترتيب وتشكيلات الدوريات لحظة بلحظة",
+      "category": "الرياضة والفانتازي",
+      "status": "live",
+      "version": "1.0.0",
+      "platform": "Android 7.0 – 16 & Web",
+      "author": "Adel",
+      "verified": true,
+      "pageUrl": "/dula-score",
+      "webUrl": "https://dula-football.vercel.app",
+      "facebookUrl": "https://facebook.com/share/1cQhV4zbrY",
+      "downloadUrl": "https://github.com/mohamed-amgad-dev/DulaScore-Releases/releases/latest/download/DulaScore.apk"
     }
   ]
 }

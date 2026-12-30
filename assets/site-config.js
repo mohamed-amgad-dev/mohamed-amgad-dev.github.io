@@ -13,14 +13,26 @@ window.SITE_CONFIG = {
   contactEmail: "mohamed.amgad.dev@gmail.com",
   quotaguard: {
     name: "QuotaGuard",
-    versionName: "1.8.2",
-    versionCode: 11,
-    sizeText: "7.6 MB",
+    versionName: "1.8.4",
+    versionCode: 13,
+    sizeText: "7.36 MB",
     minAndroid: "Android 7.0 – 16",
     apkUrl: "https://github.com/mohamed-amgad-dev/QuotaGuard-Releases/releases/latest/download/QuotaGuard.apk",
-    releasePageUrl: "https://github.com/mohamed-amgad-dev/QuotaGuard-Releases/releases/tag/v1.8.2",
-    sha256: "bad0bb8d3f7e0997f7c4bfb051e955c2dfc0d9b28b97f04e5ab50ced1de60ca0",
+    releasePageUrl: "https://github.com/mohamed-amgad-dev/QuotaGuard-Releases/releases/tag/v1.8.4",
+    sha256: "9635216a1fa29bd501d2387bb480cc0f72c60de84f808f794be5c6c8e2167087",
     promoText: "عرض الإطلاق المبكر: جميع مزايا PRO مفتوحة مجاناً بالكامل لأوائل المستخدمين"
+  },
+  dulaScore: {
+    name: "Dula Score",
+    author: "Adel",
+    versionName: "1.0.0",
+    sizeText: "1.25 MB",
+    minAndroid: "Android 7.0 – 16",
+    apkUrl: "https://github.com/mohamed-amgad-dev/DulaScore-Releases/releases/latest/download/DulaScore.apk",
+    releasePageUrl: "https://github.com/mohamed-amgad-dev/DulaScore-Releases/releases/tag/v1.0.0",
+    webUrl: "https://dula-football.vercel.app",
+    facebookUrl: "https://facebook.com/share/1cQhV4zbrY",
+    sha256: "5741a0d4d9387d83981825b57951c3a5439f7e14e0618bb3e81dd4bbe964fe28"
   }
 };
 
@@ -67,20 +79,42 @@ window.SITE_CONFIG = {
       });
     }
 
-    // Copy SHA-256 button
+    // Copy SHA-256 button (supports optional data-copy-sha-value for multi-app pages)
     document.querySelectorAll("[data-copy-sha]").forEach((btn) => {
       btn.addEventListener("click", async () => {
+        const targetSha = btn.getAttribute("data-copy-sha-value") || cfg.quotaguard.sha256;
         try {
-          await navigator.clipboard.writeText(cfg.quotaguard.sha256);
+          await navigator.clipboard.writeText(targetSha);
           const original = btn.textContent;
           btn.textContent = "تم النسخ";
           setTimeout(() => {
             btn.textContent = original;
           }, 1800);
         } catch (_) {
-          window.prompt("انسخ بصمة SHA-256:", cfg.quotaguard.sha256);
+          window.prompt("انسخ بصمة SHA-256:", targetSha);
         }
       });
+    });
+
+    // Live GitHub Releases total download counter (non-blocking, graceful fallback)
+    document.querySelectorAll("[data-gh-downloads]").forEach((el) => {
+      const repo = el.getAttribute("data-gh-downloads");
+      if (!repo) return;
+      fetch(`https://api.github.com/repos/${repo}/releases?per_page=20`, {
+        headers: { Accept: "application/vnd.github+json" }
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((releases) => {
+          if (!Array.isArray(releases)) return;
+          const total = releases.reduce((sum, rel) => {
+            const assets = Array.isArray(rel.assets) ? rel.assets : [];
+            return sum + assets.reduce((aSum, a) => aSum + (Number(a.download_count) || 0), 0);
+          }, 0);
+          el.textContent = total.toLocaleString("en-US");
+          const wrap = el.closest("[data-gh-downloads-wrap]");
+          if (wrap) wrap.hidden = false;
+        })
+        .catch(() => {});
     });
 
     // Project submission form -> structured mailto draft (works statically on Spark plan)
