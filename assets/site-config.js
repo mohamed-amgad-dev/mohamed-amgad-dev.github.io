@@ -14,7 +14,7 @@ window.SITE_CONFIG = {
   quotaguard: {
     name: "QuotaGuard",
     versionName: "1.8.7",
-    versionCode: 15,
+    versionCode: 16,
     sizeText: "7.38 MB",
     minAndroid: "Android 7.0 – 16",
     apkUrl: "https://github.com/mohamed-amgad-dev/QuotaGuard-Releases/releases/latest/download/QuotaGuard.apk",
