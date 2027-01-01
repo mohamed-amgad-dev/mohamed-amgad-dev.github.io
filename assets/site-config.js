@@ -13,13 +13,13 @@ window.SITE_CONFIG = {
   contactEmail: "mohamed.amgad.dev@gmail.com",
   quotaguard: {
     name: "QuotaGuard",
-    versionName: "1.8.6",
+    versionName: "1.8.7",
     versionCode: 15,
     sizeText: "7.38 MB",
     minAndroid: "Android 7.0 – 16",
     apkUrl: "https://github.com/mohamed-amgad-dev/QuotaGuard-Releases/releases/latest/download/QuotaGuard.apk",
-    releasePageUrl: "https://github.com/mohamed-amgad-dev/QuotaGuard-Releases/releases/tag/v1.8.6",
-    sha256: "c791d6b09137b806d62faa35486200ae93d9206008a7ec7349e2d9b20ec993bc",
+    releasePageUrl: "https://github.com/mohamed-amgad-dev/QuotaGuard-Releases/releases/tag/v1.8.7",
+    sha256: "58f7cca2d7b2d5d2f531db0db1d889a94278d14f042d8e42f7e25ba81ecd64b2",
     promoText: "عرض الإطلاق المبكر: جميع مزايا PRO مفتوحة مجاناً بالكامل لأوائل المستخدمين"
   },
   dulaScore: {
